@@ -19,6 +19,21 @@ mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/retail_in
 
 app.use('/products', productRoutes);
 
+// Root route
+app.get('/', (req, res) => {
+    res.json({
+        success: true,
+        message: 'Retail Inventory Management API',
+        version: '1.0.0',
+        endpoints: {
+            products: '/products',
+            search: '/products/search?name=productname',
+            category: '/products/category?cat=categoryname',
+            getById: '/products/:id'
+        }
+    });
+});
+
 app.use(errorHandler);
 
 app.listen(PORT, () => {
